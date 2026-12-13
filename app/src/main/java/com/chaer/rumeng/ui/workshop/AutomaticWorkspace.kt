@@ -23,8 +23,8 @@ internal class AutomaticWorkspace(val repo: OneLineStoryRepository,val initial: 
     private var currentProject=initial
     fun observe(project: SpaceProject) { currentProject=project }
     var busy by mutableStateOf(false); private set
-    var message by mutableStateOf(""); private set
-    var problem by mutableStateOf(false); private set
+    var message by mutableStateOf(initial.plan().optString("workMessage")); private set
+    var problem by mutableStateOf(message.startsWith("本次生成暂停")); private set
     var progress by mutableStateOf<Int?>(null); private set
     var login by mutableStateOf(false); private set
     fun configureModel(project: SpaceProject, assetKey: String, update: JSONObject) {
@@ -48,8 +48,10 @@ internal class AutomaticWorkspace(val repo: OneLineStoryRepository,val initial: 
                 withTimeout(30 * 60 * 1000L) {
                     val live = repo.review(job)
                     check(live.optBoolean("modelConfigured")) { "后台尚未配置 Tripo API 密钥" }
-                    val connection = repo.modelCheck()
-                    check(connection.optBoolean("reachable")) { connection.optString("message","Tripo连接检测失败") }
+                    if (!live.optBoolean("guest")) {
+                        val connection = repo.modelCheck()
+                        check(connection.optBoolean("reachable")) { connection.optString("message","Tripo连接检测失败") }
+                    }
                     var task = repo.submitModel(job, assetKey, live.getString("planSignature"))
                     while (task.optString("state") == "pending") {
                         message = "Tripo 正在生成 3D 模型…"
@@ -219,10 +221,19 @@ internal class AutomaticWorkspace(val repo: OneLineStoryRepository,val initial: 
     val complete=ready==count && plan.rows("models3d").all{!it.isNull("model")}
     if(!complete) {
         if(!state.busy) WorkbenchButton("继续自动生成",{state.start("all")},enabled=!state.login,tone=XrButtonTone.Primary)
-    } else WorkbenchButton(if(plan.optBoolean("published"))"已发布到游玩大厅" else "发布到游玩大厅",
-        {state.start("publish")},enabled=!state.busy&&!plan.optBoolean("published"),tone=XrButtonTone.Primary)
+    } else if (!plan.optBoolean("offline")) {
+        val label = when {
+            plan.optBoolean("published") -> "已发布到游玩大厅"
+            plan.optBoolean("reviewPending") -> "已提交，等待审核"
+            plan.optBoolean("guest") -> "提交大厅审核"
+            else -> "发布到游玩大厅"
+        }
+        WorkbenchButton(label, { state.start("publish") },
+            enabled = !state.busy && !plan.optBoolean("published") && !plan.optBoolean("reviewPending"),
+            tone = XrButtonTone.Primary)
+    }
     if(state.problem && !state.login) {
-        var showProblem by remember(state.message){mutableStateOf(false)}
+        var showProblem by remember(state.message){mutableStateOf(state.message.contains("额度"))}
         WorkbenchButton(if(showProblem)"收起任务提示" else "查看任务提示",{showProblem=!showProblem},tone=XrButtonTone.Quiet)
         if(showProblem)AgentHint(state.message)
     }else if((state.busy || state.login) && state.message.isNotBlank())AgentHint(state.message)

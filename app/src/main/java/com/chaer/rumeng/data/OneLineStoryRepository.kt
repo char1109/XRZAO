@@ -13,6 +13,7 @@ import java.io.IOException
 import java.net.HttpURLConnection
 import java.net.URI
 import java.security.MessageDigest
+import java.security.SecureRandom
 import java.util.Locale
 import java.util.concurrent.ConcurrentHashMap
 import kotlin.coroutines.coroutineContext
@@ -40,6 +41,34 @@ class OneLineStoryRepository(context: Context, server: String) {
     private val session by lazy { AtomicFile(File(appContext.noBackupFilesDir, "one-line-$serverKey.session")) }
     private val requests by lazy { requestLocks.computeIfAbsent(serverKey) { Mutex() } }
 
+    // All requests for this origin share the same mutex. Keep the key across app updates only.
+    private val installationKey by lazy {
+        val file = AtomicFile(File(appContext.noBackupFilesDir, "xrzao-$serverKey.install"))
+        val key = try {
+            file.readFully()
+        } catch (_: java.io.FileNotFoundException) {
+            val bytes = ByteArray(32).also { SecureRandom().nextBytes(it) }
+            val output = file.startWrite()
+            try {
+                output.write(bytes)
+                file.finishWrite(output)
+            } catch (error: IOException) {
+                file.failWrite(output)
+                throw error
+            }
+            bytes
+        }
+        check(key.size == 32) { "无法读取本机创作身份" }
+        key.joinToString("") { "%02x".format(it.toInt() and 0xff) }
+    }
+
+    private fun creationState(): JSONObject {
+        val state = requestJson("experience.php?action=state")
+        if (state.optBoolean("admin") || state.optBoolean("canCreate")) return state
+        if (state.has("canCreate")) throw IOException("免密创作已暂停，请稍后再试")
+        throw StoryAuthorizationRequired()
+    }
+
     suspend fun authorize(password: String) = withContext(Dispatchers.IO) {
         requests.withLock {
             require(password.isNotBlank()) { "请输入创作者后台密码" }
@@ -58,8 +87,7 @@ class OneLineStoryRepository(context: Context, server: String) {
         require(idea.isNotBlank() && idea.codePointCount(0, idea.length) <= 1000) { "请用 1～1000 字描述你的想法" }
         require(recordId.matches(nonce)) { "创作请求编号无效" }
         requests.withLock {
-            val state = requestJson("experience.php?action=state")
-            if (!state.optBoolean("admin")) throw StoryAuthorizationRequired()
+            val state = creationState()
             val body = JSONObject().put("idea", idea).put("nonce", nonce)
                 .put("testMode", false).put("workbench", true)
                 .put("pipeline", "2026-12-07-v1").put("requirements", requirements)
@@ -98,8 +126,7 @@ class OneLineStoryRepository(context: Context, server: String) {
     suspend fun approve(id: String, draft: JSONObject): StoryJobStatus = withContext(Dispatchers.IO) {
         require(recordId.matches(id))
         requests.withLock {
-            val state = requestJson("experience.php?action=state")
-            if (!state.optBoolean("admin")) throw StoryAuthorizationRequired()
+            val state = creationState()
             jobStatus(requestJson("experience.php?action=approve",
                 JSONObject().put("job", id).put("draft", draft), csrf(state)))
         }
@@ -108,8 +135,7 @@ class OneLineStoryRepository(context: Context, server: String) {
     suspend fun automaticCommand(job: String, operation: String, node: String = "", details: JSONObject? = null) = withContext(Dispatchers.IO) {
         require(recordId.matches(job))
         requests.withLock {
-            val state=requestJson("experience.php?action=state")
-            if (!state.optBoolean("admin")) throw StoryAuthorizationRequired()
+            val state = creationState()
             val pending=appContext.getSharedPreferences("one-line-commands",Context.MODE_PRIVATE)
             val key="$serverKey/$job/$operation/$node" + (details?.let {
                 "/" + MessageDigest.getInstance("SHA-256").digest(it.toString().toByteArray()).joinToString("") { byte -> "%02x".format(byte) }
@@ -169,8 +195,7 @@ class OneLineStoryRepository(context: Context, server: String) {
     suspend fun submitModel(job: String, assetKey: String, planSignature: String): JSONObject = withContext(Dispatchers.IO) {
         require(recordId.matches(job) && planSignature.matches(Regex("[a-f0-9]{64}")))
         requests.withLock {
-            val state = requestJson("experience.php?action=state")
-            if (!state.optBoolean("admin")) throw StoryAuthorizationRequired()
+            val state = creationState()
             requestJson("experience.php?action=generateModel", JSONObject().put("job", job)
                 .put("assetKey", assetKey).put("planSignature", planSignature).put("retryRejected",true), csrf(state))
         }
@@ -328,7 +353,11 @@ class OneLineStoryRepository(context: Context, server: String) {
             readTimeout = 25_000
             setRequestProperty("Accept-Encoding", "identity")
             val deviceToken=runCatching { java.io.File(appContext.filesDir,"creator-device.token").readText().trim() }.getOrDefault("")
-            if(deviceToken.matches(Regex("[a-f0-9]{64}"))) setRequestProperty("X-XRZAO-Creator-Device",deviceToken)
+            if (deviceToken.matches(Regex("[a-f0-9]{64}"))) {
+                setRequestProperty("X-XRZAO-Creator-Device", deviceToken)
+            } else if (path.startsWith("experience.php?")) {
+                setRequestProperty("X-XRZAO-Installation", installationKey)
+            }
             val stored = runCatching { session.readFully().toString(Charsets.US_ASCII) }.getOrNull()
             if (stored != null && sessionId.matches(stored)) setRequestProperty("Cookie", "PHPSESSID=$stored")
         }
@@ -372,7 +401,7 @@ class OneLineStoryRepository(context: Context, server: String) {
             check(bytes.size <= 1_048_576) { "创作服务返回的数据量过大" }
             val data = runCatching { JSONObject(bytes.toString(Charsets.UTF_8)) }.getOrNull()
             val error = data?.takeUnless { it.isNull("error") }?.optString("error")?.trim()?.take(200).orEmpty()
-            if (status == 401 || status == 403) throw StoryAuthorizationRequired(error.ifBlank { "创作授权已失效，请重新登录" })
+            if (status == 401 || status == 403 && path.startsWith("api.php?")) throw StoryAuthorizationRequired(error.ifBlank { "创作授权已失效，请重新登录" })
             if (status !in 200..299 || error.isNotBlank()) throw IOException(error.ifBlank { "创作服务返回 HTTP $status" })
             return data ?: throw IOException("创作服务返回的数据无法读取")
         } finally {
@@ -399,7 +428,7 @@ class OneLineStoryRepository(context: Context, server: String) {
     private companion object {
         val recordId = Regex("[a-f0-9]{24}")
         val sessionId = Regex("[-,A-Za-z0-9]{16,128}")
-        val jobStates = setOf("queued", "planning", "review", "images", "videos", "ready", "failed")
+        val jobStates = setOf("queued", "planning", "review", "images", "videos", "validating", "ready", "failed")
         val requestLocks = ConcurrentHashMap<String, Mutex>()
 
         fun trustedOrigin(server: String): URI {
