@@ -1,0 +1,42 @@
+[
+  {
+    "id": "370df533970c2356278692f1",
+    "title": "重生王府：命运择路",
+    "description": "内置编排示例，可离线查看角色、分镜、剧情分支与视频。",
+    "projection": "180-eq",
+    "cover": "3a35bbb5778421e4fdd57f07834a95b2e4d332a54c151010a5862a1512df0228.png"
+  },
+  {
+    "id": "463c3e93a4c7e4c31e8489ff",
+    "title": "今天，公司由你做主",
+    "description": "坐进夕阳下的顶层办公室，以总裁的第一人称视角，听助理向你汇报。15秒都市沉浸短片，戴上头显，体验掌握决定权的这一刻。\\n\\n查尔学长 · XRZAO｜AI生成影像；单眼180°，有声。原始素材960×960，鱼眼转换为播放器兼容投影。",
+    "publishedAt": "2026-11-17T15:03:26+00:00",
+    "cover": "64435269a1284d12466d23c7f98ef1bee9382f5cccfc7ba9196787f92ab34822.jpg",
+    "projection": "180-eq",
+    "eyes": "mono",
+    "interactive": false,
+    "stereoAvailable": false
+  },
+  {
+    "id": "1c1406a720fd6a693df07501",
+    "title": "醒来，朕已登基｜皇帝的一天",
+    "description": "查尔学长 · XRZAO 第一人称180°互动案例：御膳、宫廷赏舞、金殿早朝。AI生成影像，4K档请求，实际像素以文件为准。",
+    "publishedAt": "2026-11-10T15:55:12+00:00",
+    "cover": "eea44c81cb2070d8e8ca49b135f7fdedc6f300a2effaa6ddbe66709477491934.png",
+    "projection": "180-eq",
+    "eyes": "mono",
+    "interactive": true,
+    "stereoAvailable": false
+  },
+  {
+    "id": "6d2225e597417c3e058065d4",
+    "title": "垓下风声：以西楚霸王之眼决断",
+    "description": "垓下夜色沉沉，楚军营火在风里摇晃。我以西楚霸王的眼睛立于阵前，听见远处楚歌渐起，也看见疲惫的将士守着残破的战旗。冷意逼近，心中的决断却尚未熄灭。\n\n追兵逼近营门，身边的楚军将领等待我的命令。是带领残部突围，还是留下稳住阵线？两条道路把同一场败局推向不同的结尾，你将从霸王的位置听见战场、感受迟疑与决绝。\n\n全片以自然第一人称呈现，固定视点、无字幕，人物在场景中真实行动。作品为AI创意演绎。",
+    "publishedAt": "2026-10-30T15:49:44+00:00",
+    "cover": "b141854ba25a1ad07fd5ec716a8d72fc311cb2a1d67a8cfe01eb3eea74bc60a6.jpg",
+    "projection": "180-eq",
+    "eyes": "mono",
+    "interactive": true,
+    "stereoAvailable": false
+  }
+]

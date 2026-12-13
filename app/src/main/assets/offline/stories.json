@@ -1,0 +1,272 @@
+[
+  {
+    "id": "370df533970c2356278692f1",
+    "title": "重生王府：命运择路",
+    "entry": "4ae43dc64e0cc89a590b2eaf",
+    "projection": "180-eq",
+    "eyes": "mono",
+    "nodes": [
+      {
+        "id": "4ae43dc64e0cc89a590b2eaf",
+        "title": "惊醒王府",
+        "video": "ebfa9810e5e019a40e7871dd774d5ab883a163b9f4d24a10cd38fc11efd73611.mp4",
+        "choices": [
+          {
+            "label": "询问今夕何夕",
+            "target": "15e97dbd9c300e97451fdc2c"
+          }
+        ],
+        "objects": []
+      },
+      {
+        "id": "15e97dbd9c300e97451fdc2c",
+        "title": "前世残影",
+        "video": "1e80c958d069dfaa27aaba085534fb5025e63d72b6dffd6e05134e17433bbcec.mp4",
+        "choices": [
+          {
+            "label": "查看玉佩",
+            "target": "6444cd3cf26669da43c874d0"
+          }
+        ],
+        "objects": [
+          {
+            "assetKey": "prop_jade",
+            "name": "裂纹玉佩",
+            "modelPrompt": "青白玉佩，边缘细小裂纹，简洁绳结；造型严格匹配资产设定。",
+            "displayIntent": "在桌案上供玩家观察重生线索",
+            "sceneId": "15e97dbd9c300e97451fdc2c",
+            "targetSceneId": "6444cd3cf26669da43c874d0",
+            "position": [
+              0.35,
+              0.9,
+              -0.8
+            ],
+            "sizeMeters": 0.12,
+            "yawDegrees": 0,
+            "interaction": "点击",
+            "state": "ready",
+            "anchor": "table",
+            "modelAsset": "15ee8775fa670ca7df2e7981",
+            "model": "47ea4e7fe827f6fca28c57f36c299cf74b69075051d3231b5d9ea92502bfd2d2.glb"
+          }
+        ]
+      },
+      {
+        "id": "6444cd3cf26669da43c874d0",
+        "title": "门外密报",
+        "video": "412b3a642ae017867824c86b9ef9b12e99c4c3fdd551f56e59f63f58b3c33189.mp4",
+        "choices": [
+          {
+            "label": "先查密诏",
+            "target": "1baf81be3bb90ac50ab28680"
+          },
+          {
+            "label": "立即前往前院",
+            "target": "f4cd923b07f575529895bbb2"
+          }
+        ],
+        "objects": []
+      },
+      {
+        "id": "1baf81be3bb90ac50ab28680",
+        "title": "密诏示警",
+        "video": "9bb7d25472d1c39378a9cdb2e4636f2913a01e2be41a2f4320c44ebf54ad3ef5.mp4",
+        "choices": [
+          {
+            "label": "带着线索赶往前院",
+            "target": "86012d4048878d0b86811ffc"
+          }
+        ],
+        "objects": [
+          {
+            "assetKey": "prop_edict",
+            "name": "密诏",
+            "modelPrompt": "黄色密诏卷轴与暗红封绳，纸面无可辨文字，造型严格匹配资产设定。",
+            "displayIntent": "展示密诏作为危险线索",
+            "sceneId": "1baf81be3bb90ac50ab28680",
+            "targetSceneId": "86012d4048878d0b86811ffc",
+            "position": [
+              0.25,
+              0.95,
+              -0.75
+            ],
+            "sizeMeters": 0.3,
+            "yawDegrees": 12,
+            "interaction": "点击",
+            "state": "ready",
+            "anchor": "table",
+            "modelAsset": "964db5dcc3a4936125b1cd41",
+            "model": "30ec9135979e206a048df2e6963afcd6dd2ae76b1db020cf486b13b4ae4080c4.glb"
+          }
+        ]
+      },
+      {
+        "id": "f4cd923b07f575529895bbb2",
+        "title": "夜赴前院",
+        "video": "2d2b8b8bf5584f7da96c2c591b4cb677572b95eed7bac45892cd04f1c9f21e88.mp4",
+        "choices": [
+          {
+            "label": "检查前院来物",
+            "target": "86012d4048878d0b86811ffc"
+          }
+        ],
+        "objects": []
+      },
+      {
+        "id": "86012d4048878d0b86811ffc",
+        "title": "兵符现身",
+        "video": "107d9d2a4afb8c1e8095757d1026d2355726fc3bac9d080cea84dde603c8894f.mp4",
+        "choices": [
+          {
+            "label": "取起虎符",
+            "target": "1929c9d4256c066231bff07e"
+          }
+        ],
+        "objects": [
+          {
+            "assetKey": "prop_tigerseal",
+            "name": "虎符",
+            "modelPrompt": "青铜伏虎形虎符，边缘轻微磨损，保持既定纹样与形体。",
+            "displayIntent": "玩家抓取虎符，前往王府抉择",
+            "sceneId": "86012d4048878d0b86811ffc",
+            "targetSceneId": "1929c9d4256c066231bff07e",
+            "position": [
+              0.3,
+              0.9,
+              -0.65
+            ],
+            "sizeMeters": 0.16,
+            "yawDegrees": -8,
+            "interaction": "抓取",
+            "state": "ready",
+            "anchor": "table",
+            "modelAsset": "8d24e3890d43b8c62b0b7308",
+            "model": "d6530c906f1041b94054a9b28a29b35324bc7ccee7554ac46458de1067d84faf.glb"
+          }
+        ]
+      },
+      {
+        "id": "1929c9d4256c066231bff07e",
+        "title": "王府抉择",
+        "video": "f17a082d2a5d94135007f3ef1b01e6cd53cbbf4304d69fa6431b55439414a434.mp4",
+        "choices": [
+          {
+            "label": "守住正门",
+            "target": "fef5debf9c7efd4a665e8a7f"
+          }
+        ],
+        "objects": []
+      },
+      {
+        "id": "fef5debf9c7efd4a665e8a7f",
+        "title": "新生之令",
+        "video": "567355c3719e121ef80ef810384a782870bcf4809bc8e7f060a5b922069009ff.mp4",
+        "choices": [],
+        "objects": []
+      }
+    ]
+  },
+  {
+    "id": "463c3e93a4c7e4c31e8489ff",
+    "title": "今天，公司由你做主",
+    "description": "坐进夕阳下的顶层办公室，以总裁的第一人称视角，听助理向你汇报。15秒都市沉浸短片，戴上头显，体验掌握决定权的这一刻。\\n\\n查尔学长 · XRZAO｜AI生成影像；单眼180°，有声。原始素材960×960，鱼眼转换为播放器兼容投影。",
+    "projection": "180-eq",
+    "eyes": "mono",
+    "entry": "df19de2c43ddf0bd702a832e",
+    "publishedAt": "2026-11-17T15:03:26+00:00",
+    "nodes": [
+      {
+        "id": "df19de2c43ddf0bd702a832e",
+        "title": "总裁办公室",
+        "video": "a52310fcafa09a56397e8389d795aff4805ec366aa91c518f5268d1e321cfa30.mp4",
+        "system": [],
+        "choices": []
+      }
+    ],
+    "cover": "experience.php?action=media&story=463c3e93a4c7e4c31e8489ff&asset=56d9062077c33495397626a4"
+  },
+  {
+    "id": "1c1406a720fd6a693df07501",
+    "title": "醒来，朕已登基｜皇帝的一天",
+    "description": "查尔学长 · SpaceChar 第一人称180°互动案例：御膳、宫廷赏舞、金殿早朝。AI生成影像，4K档请求，实际像素以文件为准。",
+    "projection": "180-eq",
+    "eyes": "mono",
+    "entry": "af53ab939d912930898a9f36",
+    "publishedAt": "2026-11-10T15:55:12+00:00",
+    "nodes": [
+      {
+        "id": "af53ab939d912930898a9f36",
+        "title": "御膳时光",
+        "video": "f7ea192938f67346f8e0633a65871aef3dc9fd83a8445b23b6c6486140c37c6a.mp4",
+        "system": [],
+        "choices": [
+          {
+            "label": "移驾赏舞",
+            "target": "99f80ee4fca100bf46676d50"
+          },
+          {
+            "label": "上朝听政",
+            "target": "feea1bf3a7e5f28c201f864c"
+          }
+        ]
+      },
+      {
+        "id": "99f80ee4fca100bf46676d50",
+        "title": "宫廷赏舞",
+        "video": "68a2897333a29db33f38a2845c72a7d1e442c15c4e12184cc6a150be41cd048d.mp4",
+        "system": [],
+        "choices": []
+      },
+      {
+        "id": "feea1bf3a7e5f28c201f864c",
+        "title": "金殿早朝",
+        "video": "94f459097fec7797f0d0f57e66e78c93b25e924e5da16bbaf233146aff664aa4.mp4",
+        "system": [],
+        "choices": []
+      }
+    ],
+    "cover": "experience.php?action=media&story=1c1406a720fd6a693df07501&asset=3bdbde274ec5a5a2f86b8e16"
+  },
+  {
+    "id": "6d2225e597417c3e058065d4",
+    "title": "垓下风声：以西楚霸王之眼决断",
+    "description": "垓下夜色沉沉，楚军营火在风里摇晃。我以西楚霸王的眼睛立于阵前，听见远处楚歌渐起，也看见疲惫的将士守着残破的战旗。冷意逼近，心中的决断却尚未熄灭。\n\n追兵逼近营门，身边的楚军将领等待我的命令。是带领残部突围，还是留下稳住阵线？两条道路把同一场败局推向不同的结尾，你将从霸王的位置听见战场、感受迟疑与决绝。\n\n全片以自然第一人称呈现，固定视点、无字幕，人物在场景中真实行动。作品为AI创意演绎。",
+    "projection": "180-eq",
+    "eyes": "mono",
+    "entry": "c36d6a1953129891a270f8e1",
+    "publishedAt": "2026-10-30T15:49:44+00:00",
+    "nodes": [
+      {
+        "id": "c36d6a1953129891a270f8e1",
+        "title": "楚歌传营",
+        "video": "388531d51543c9aea16b7aa4b0e840b4e2e85de0c110ed057b348cef30a219e4.mp4",
+        "system": [],
+        "choices": [
+          {
+            "label": "带残部突围",
+            "target": "ef7f232e9a51e1eb55e25396"
+          },
+          {
+            "label": "留下稳住阵线",
+            "target": "8bd0b60f5cee9f4758efea6b"
+          }
+        ]
+      },
+      {
+        "id": "ef7f232e9a51e1eb55e25396",
+        "title": "冲出重围",
+        "video": "816dfd7f3986322ea890a88510a582c3b95c60870f881dd14d70610693619b9f.mp4",
+        "system": [],
+        "choices": []
+      },
+      {
+        "id": "8bd0b60f5cee9f4758efea6b",
+        "title": "守住营门",
+        "video": "f4a81f550f5b19aefadca6421eeef6604b23d8395972f5bff5d562896fc9e923.mp4",
+        "system": [],
+        "choices": []
+      }
+    ],
+    "cover": "experience.php?action=media&story=6d2225e597417c3e058065d4&asset=0ba3459b7e49267b5f24689a"
+  }
+]
